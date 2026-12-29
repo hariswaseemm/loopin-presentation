@@ -38,7 +38,7 @@ function show(n,force){
   e.play().catch(()=>reveal())}
 // the slides load one after another, in order
 (async()=>{for(let i=0;i<DECK.length;i++){
-  try{const r=await fetch(DECK[i]);if(!r.ok)throw 0;els[i].src=URL.createObjectURL(new Blob([await r.blob()],{type:"video/mp4"}))}catch{els[i].src=DECK[i]}
+  try{const r=await fetch(DECK[i],{cache:"no-cache"});if(!r.ok)throw 0;els[i].src=URL.createObjectURL(new Blob([await r.blob()],{type:"video/mp4"}))}catch{els[i].src=DECK[i]}
   ready[i]=true;if(i===at)show(i,true)}})();
 const again=()=>show(at,true),full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 if(!document.documentElement.requestFullscreen)$("full").hidden=true;
