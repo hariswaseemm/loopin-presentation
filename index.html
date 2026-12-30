@@ -17,11 +17,11 @@ button:hover{background:#cfe2f8}button:focus-visible{outline:3px solid #4a5bdd}b
 body.idle{cursor:none}
 </style></head><body>
 <div id="wait" role="status">Loading the presentation…</div>
-<nav aria-label="Slides"><button id="back">Back</button><span id="n">1 / 7</span><button id="next">Next</button><button id="again">Replay</button><button id="full">Full screen</button></nav>
+<nav aria-label="Slides"><button id="back">Back</button><span id="n">1 / 10</span><button id="next">Next</button><button id="again">Replay</button><button id="full">Full screen</button></nav>
 <script>{
 // The order of the presentation. Enter, Space, right arrow or a click: next. Left arrow or Backspace: back. R: replay. F: full screen.
-const DECK=["0_title.mp4","1_all_clouds.mp4","2_three_grow.mp4","3_harm_signal.mp4","4_rain_and_diagram.mp4","5_results.mp4","6_limits.mp4"];
-const NAMES=["LoopIn: more loops make role-play jailbreaks stronger","What we tried: 52 experiments","Three that led us to LoopIn","The harm signal stays inside the model","We ask the model while it reads the prompt","LoopIn cuts harmful replies at little cost","It still misses several kinds of attack"];
+const DECK=["0_title.mp4","1_all_clouds.mp4","2_three_grow.mp4","2a_harmless_control.mp4","2b_attention.mp4","3_harm_signal.mp4","4_how_loopin_works.mp4","5_results.mp4","6_limits.mp4","7_who_did_what.mp4"];
+const NAMES=["LoopIn: more loops make role-play jailbreaks stronger","What we tried: 52 experiments","Three that led us to LoopIn","Harmless requests are refused less too","Attention gave no clear answer","The harm signal stays inside the model","We ask the model while it reads the prompt","LoopIn cuts harmful replies at little cost","It still misses several kinds of attack","Who did what"];
 const $=i=>document.getElementById(i),wait=$("wait"),nav=document.querySelector("nav");
 const els=DECK.map((f,i)=>{const e=document.createElement("video");e.muted=true;e.playsInline=true;e.preload="auto";e.setAttribute("aria-label",NAMES[i]);document.body.prepend(e);return e});
 let at=0,turn=0,seen=null;const ready=DECK.map(()=>false);
