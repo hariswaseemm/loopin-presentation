@@ -36,10 +36,13 @@ function show(n,force){
   // the old slide stays up until the new one has really started
   if(e.requestVideoFrameCallback)e.requestVideoFrameCallback(reveal);else e.addEventListener("timeupdate",reveal,{once:true});
   e.play().catch(()=>reveal())}
-// the slides load one after another, in order
-(async()=>{for(let i=0;i<DECK.length;i++){
-  try{const r=await fetch(DECK[i],{cache:"no-cache"});if(!r.ok)throw 0;els[i].src=URL.createObjectURL(new Blob([await r.blob()],{type:"video/mp4"}))}catch{els[i].src=DECK[i]}
-  ready[i]=true;if(i===at)show(i,true)}})();
+// the slides load one after another, in order. A download that fails is tried again until it works, so a slide never stays blank
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function get(i,tries){for(let k=0;k<tries;k++){
+  try{const r=await fetch(DECK[i],{cache:k?"reload":"no-cache"}),b=await r.blob();if(!r.ok||b.size<9999)throw 0;
+    els[i].src=URL.createObjectURL(new Blob([b],{type:"video/mp4"}));ready[i]=true;if(i===at)show(i,true);return true}
+  catch{await sleep(Math.min(500*(k+1),3000))}}return false}
+(async()=>{for(let i=0;i<DECK.length;i++)if(!await get(i,2))get(i,1e9)})();
 const again=()=>show(at,true),full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 if(!document.documentElement.requestFullscreen)$("full").hidden=true;
 $("back").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);$("again").onclick=again;$("full").onclick=full;
